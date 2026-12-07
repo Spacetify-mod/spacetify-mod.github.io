@@ -1,4 +1,4 @@
-# spacetify website
+# spacetify-mod.github.io
 
 The home page, the gallery and the docs of [spacetify](https://github.com/spacetify-mod/spacetify),
 in English (`/`) and French (`/fr/`). Static pages: no server, no framework.
@@ -40,8 +40,12 @@ mode (`npm run dev` in `apps/desktop`), never from a real Spotify account.
 
 ## Publishing
 
-Not online yet. `SITE_URL` in `build.py` is the address used for links shared
-on social networks: set it to the final domain before publishing.
+The site is online at <https://spacetify-mod.github.io>. Every push to `main`
+rebuilds it and publishes it on GitHub Pages
+([`.github/workflows/pages.yml`](.github/workflows/pages.yml)): nothing to
+do by hand, and no server to run. If the site moves to its own domain one
+day, change `SITE_URL` in `build.py` and add the domain in the repository's
+*Settings > Pages*.
 
 ## License
 

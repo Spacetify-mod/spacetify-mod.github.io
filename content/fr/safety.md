@@ -40,9 +40,14 @@ Les programmes nouveaux et non signés qui démarrent avec Windows et modifient 
 - ne démarre avec Windows que par l'entrée `Run` standard de l'utilisateur, visible dans le Gestionnaire des tâches, et ne se copie jamais nulle part ;
 - ne demande jamais de droits administrateur, ne télécharge jamais de programme, et ne touche à aucun autre programme que Spotify ;
 - ne télécharge que les thèmes et extensions que tu installes depuis la galerie : des fichiers texte (CSS, JavaScript, TOML, images) qui tournent dans Spotify comme une page web, chacun vérifié avec l'empreinte SHA-256 écrite dans la liste ;
+- cherche ses nouvelles versions une fois par jour avec une petite requête à GitHub, et te prévient seulement : il ne télécharge ni n'installe jamais une mise à jour tout seul ;
 - n'envoie jamais rien : pour proposer un mod, l'appli fait un `.zip` et ouvre le formulaire de GitHub dans ton navigateur, où tu l'envoies toi-même.
 
-Les versions publiées seront fabriquées par GitHub Actions et signées par la [SignPath Foundation](https://signpath.org), avec l'empreinte SHA-256 de chaque fichier publiée à côté. Sur macOS, l'appli n'est pour l'instant signée que localement (ad hoc).
+Chaque version est fabriquée par GitHub Actions à partir du code public, jamais sur l'ordinateur de quelqu'un, avec l'empreinte SHA-256 de chaque fichier publiée à côté. Les versions Windows seront signées par la [SignPath Foundation](https://signpath.org), qui n'accepte que les projets ayant déjà publié des versions : les premières ne sont pas signées. Sur macOS, l'appli n'est pour l'instant signée que localement (ad hoc).
+
+## Vie privée
+
+spacetify ne collecte rien sur toi ni sur ton ordinateur : pas de compte, pas de statistiques, pas de pistage. Il ne se connecte à internet que pour télécharger la liste de la galerie et les mods que tu choisis d'installer (depuis GitHub, ou son miroir jsDelivr), et une fois par jour pour demander à GitHub le numéro de la dernière version de spacetify, ce qui se désactive dans les *Réglages* de l'appli. Comme tout site web, GitHub voit ton adresse IP ; rien d'autre n'est envoyé. Une extension que tu installes peut elle-même contacter un site (pour chercher des paroles, par exemple) : la galerie montre lesquelles avant que tu l'installes.
 
 Si Microsoft Defender signale spacetify, tu peux déclarer un faux positif sur [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/wdsi/filesubmission).
 

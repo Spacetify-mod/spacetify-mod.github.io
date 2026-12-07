@@ -26,7 +26,7 @@ Les mêmes actions sont dans l'onglet *Réparation auto* de l'appli, et dans le 
 - Il n'écrit jamais pendant que Spotify ou son outil de mise à jour tourne, ni pendant que le fichier change encore. Spotify se rouvre souvent tout seul après une mise à jour : une notification propose alors un bouton *Redémarrer Spotify*, qui ferme Spotify, remet les mods et le rouvre en quelques secondes. Sans clic, rien n'est coupé : les mods reviennent la prochaine fois que tu fermes Spotify, même brièvement.
 - Il sauvegarde d'abord la nouvelle interface et la vérifie par empreinte : `restore` rend toujours la version que tu as, jamais une plus ancienne.
 - Il lance `doctor` sur la nouvelle version et désactive les mods qui ne vont plus (`spacetify enable ID` en réactive un), et le dit.
-- Il n'utilise que la méthode par fichier. Il ne lance jamais Spotify avec le port de débogage de `--live` et n'a jamais besoin de droits administrateur. Il ne télécharge que ce que tu installes depuis la galerie.
+- Il n'utilise que la méthode par fichier. Il ne lance jamais Spotify avec le port de débogage de `--live` et n'a jamais besoin de droits administrateur. Il ne télécharge que ce que tu installes depuis la galerie, et demande à GitHub une fois par jour si une nouvelle version de spacetify est sortie (voir [Mises à jour](/fr/docs/install/#mises-a-jour)).
 - Il garde Spotify en accord avec tes mods. Quand un thème, une extension ou un réglage a changé (dans l'appli, en ligne de commande ou dans la galerie), ou que spacetify lui-même a été mis à jour, il les réapplique la prochaine fois que Spotify est fermé, ou tout de suite avec *Redémarrer Spotify* dans la galerie. Il ne fait rien quand Spotify porte déjà ce qu'il faut.
 - Après `spacetify restore`, il laisse Spotify tranquille jusqu'au prochain `apply`.
 
@@ -47,7 +47,7 @@ Un seul service tourne à la fois. Il échange avec la ligne de commande et l'ap
 | Système | Entrée |
 | --- | --- |
 | Windows | la valeur `spacetify` dans `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` |
-| macOS | `~/Library/LaunchAgents/io.github.adrix-fr.spacetify.plist` |
+| macOS | `~/Library/LaunchAgents/io.github.spacetify-mod.spacetify.plist` |
 | Linux | `~/.config/autostart/spacetify-service.desktop` |
 
 Sous Windows, il apparaît comme *spacetify* dans *Gestionnaire des tâches > Applications de démarrage*, où on peut aussi le désactiver. `spacetify service disable` retire l'entrée.

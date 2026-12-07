@@ -90,10 +90,10 @@ T = {
         "pick_page": "Page",
         "tab_win": "Windows",
         "tab_unix": "macOS and Linux",
-        "install_note": "Downloads the latest release, checks its SHA-256, then installs it. No admin rights needed on Windows. No version has been released yet: until the first one, the command says so and changes nothing.",
+        "install_note": "Downloads the latest release, checks its SHA-256, then installs it. No admin rights needed on Windows.",
         "title": "spacetify, mods for Spotify that survive its updates",
         "description": "A mod manager for the Spotify desktop app. Themes and extensions that come back on their own after every Spotify update. Windows, macOS and Linux.",
-        "status": "Early development · Windows, macOS and Linux",
+        "status": "Free and open source · Windows, macOS and Linux",
         "h1": "Your Spotify theme survives every update",
         "lead": "spacetify is a mod manager for the Spotify desktop app. When an update wipes your themes and extensions, it puts them back on its own, with nothing to type.",
         "other_ways": "Other ways to install",
@@ -185,10 +185,10 @@ T = {
         "pick_page": "Page",
         "tab_win": "Windows",
         "tab_unix": "macOS et Linux",
-        "install_note": "Télécharge la dernière version, vérifie son empreinte SHA-256, puis l'installe. Aucun droit administrateur sous Windows. Aucune version n'est encore publiée : d'ici la première, la commande le dit et ne change rien.",
+        "install_note": "Télécharge la dernière version, vérifie son empreinte SHA-256, puis l'installe. Aucun droit administrateur sous Windows.",
         "title": "spacetify, des mods pour Spotify qui survivent à ses mises à jour",
         "description": "Un gestionnaire de mods pour l'appli Spotify sur ordinateur. Des thèmes et des extensions qui reviennent tout seuls après chaque mise à jour de Spotify. Windows, macOS et Linux.",
-        "status": "En développement · Windows, macOS et Linux",
+        "status": "Gratuit et open source · Windows, macOS et Linux",
         "h1": "Ton thème Spotify survit à chaque mise à jour",
         "lead": "spacetify est un gestionnaire de mods pour l'appli Spotify sur ordinateur. Quand une mise à jour efface tes thèmes et tes extensions, il les remet tout seul, sans commande à taper.",
         "other_ways": "Autres façons d'installer",
@@ -425,7 +425,7 @@ def home(lang: str) -> str:
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="status"><span class="dot warn"></span>{e(t["status"])}</p>
+      <p class="status"><span class="dot good"></span>{e(t["status"])}</p>
       <h1>{e(t["h1"])}</h1>
       <p class="lead">{e(t["lead"])}</p>
       {install_box(lang, "hero")}

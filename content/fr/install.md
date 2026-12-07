@@ -5,8 +5,6 @@ description: Installer spacetify sous Windows, macOS ou Linux, en une ligne depu
 
 spacetify fonctionne sous Windows, macOS et Linux. Le plus rapide, c'est une ligne dans un terminal : elle télécharge la dernière version depuis GitHub, la vérifie avec son empreinte SHA-256, puis l'installe.
 
-> **Aucune version n'est encore publiée.** D'ici la première, les commandes ci-dessous le disent et ne changent rien. En attendant, la CI fabrique les installeurs à chaque changement (voir [les installeurs](#installeur-windows) plus bas), ou tu peux [compiler depuis le code source](#depuis-le-code-source).
-
 ## En une ligne
 
 ### Windows
@@ -51,15 +49,15 @@ curl -fsSL https://raw.githubusercontent.com/spacetify-mod/spacetify/main/instal
 
 ## Installeur Windows
 
-La CI fabrique l'installeur à chaque changement : ouvre la dernière exécution du [workflow CI](https://github.com/spacetify-mod/spacetify/actions/workflows/ci.yml) et télécharge l'artefact `spacetify-windows` (il contient aussi `SHA256SUMS.txt`).
+Télécharge `spacetify_<version>_x64-setup.exe` depuis la [dernière version](https://github.com/spacetify-mod/spacetify/releases/latest) et ouvre-le. Son empreinte SHA-256 est dans `SHA256SUMS-windows.txt`, sur la même page.
 
 Il installe pour ton utilisateur seulement, sans droits administrateur : l'appli, la commande `spacetify` (ajoutée à ton `Path`, elle marche donc dans tout nouveau terminal) et le service en arrière-plan. L'appli reste dans la zone de notification ; fermer sa fenêtre n'arrête pas la réparation automatique.
 
-L'installeur n'est pas encore signé : Windows SmartScreen peut donc afficher *Windows a protégé votre ordinateur*. Clique sur *Informations complémentaires*, puis *Exécuter quand même*. Si Microsoft Defender signale spacetify, voir [Antivirus](/fr/docs/safety/#antivirus).
+L'installeur n'est pas encore signé : la signature gratuite pour les projets open source (la [SignPath Foundation](https://signpath.org)) demande d'abord un projet qui a déjà publié quelques versions, elle viendra donc plus tard. D'ici là, quand l'installeur vient d'un navigateur, Windows SmartScreen affiche *Windows a protégé votre ordinateur*, comme pour tout nouveau programme. Clique sur *Informations complémentaires*, puis *Exécuter quand même*. Pour vérifier le fichier avant, compare le résultat de `Get-FileHash .\spacetify_*_x64-setup.exe` dans PowerShell avec sa ligne dans `SHA256SUMS-windows.txt`. Sur un Windows 11 neuf où le *Contrôle intelligent des applications* est activé, les programmes non signés sont bloqués d'office : la signature réglera ça. Si Microsoft Defender signale spacetify, voir [Antivirus](/fr/docs/safety/#antivirus).
 
 ## macOS
 
-La CI fabrique un `.dmg` à chaque changement : télécharge l'artefact `spacetify-macos` depuis la dernière [exécution de la CI](https://github.com/spacetify-mod/spacetify/actions/workflows/ci.yml).
+Télécharge le `.dmg` depuis la [dernière version](https://github.com/spacetify-mod/spacetify/releases/latest) (son empreinte SHA-256 est dans `SHA256SUMS-macos.txt`).
 
 1. Ouvre le `.dmg` et glisse *spacetify* dans *Applications*. Lance-le depuis là : ailleurs, la réparation automatique pourrait ne pas retrouver son service après un redémarrage.
 2. spacetify n'est pas signé par Apple, donc la première fois, macOS dit qu'il ne peut pas le vérifier. Clique sur *Terminé*, puis ouvre *Réglages Système > Confidentialité et sécurité*, descends et clique sur *Ouvrir quand même* à côté de spacetify. macOS s'en souvient.
@@ -68,7 +66,7 @@ La commande `spacetify` est dans l'appli, dans `/Applications/spacetify.app/Cont
 
 ## Linux
 
-La CI fabrique un `.deb` et un `.rpm` à chaque changement : télécharge l'artefact `spacetify-linux` depuis la dernière [exécution de la CI](https://github.com/spacetify-mod/spacetify/actions/workflows/ci.yml). Ouvre le fichier avec ta logithèque, ou dans un terminal :
+Télécharge le `.deb` ou le `.rpm` depuis la [dernière version](https://github.com/spacetify-mod/spacetify/releases/latest) (leurs empreintes SHA-256 sont dans `SHA256SUMS-linux.txt`). Ouvre le fichier avec ta logithèque, ou dans un terminal :
 
 ```sh
 sudo apt install ./spacetify_*_amd64.deb   # Ubuntu, Debian, Mint…
@@ -76,6 +74,10 @@ sudo dnf install ./spacetify-*.x86_64.rpm  # Fedora
 ```
 
 Il installe l'appli, la commande `spacetify` et le service en arrière-plan dans `/usr/bin`, les mods d'exemple dans `/usr/lib/spacetify` et l'entrée du menu. spacetify lui-même tourne toujours avec ton utilisateur, sans droits administrateur.
+
+## Mises à jour
+
+Quand une nouvelle version sort, l'appli affiche un bandeau et le service en arrière-plan une notification, avec un bouton vers la page de téléchargement. Ils demandent à GitHub une fois par jour (une petite requête, rien sur toi n'est envoyé) et se désactivent dans les *Réglages* de l'appli. Rien n'est téléchargé ni installé tout seul : lance le nouvel installeur, ou relance la commande en une ligne. Il remplace l'ancienne version et garde tes mods, tes réglages et tes sauvegardes.
 
 ## Depuis le code source
 

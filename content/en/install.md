@@ -5,8 +5,6 @@ description: Install spacetify on Windows, macOS or Linux, in one line from a te
 
 spacetify runs on Windows, macOS and Linux. The quickest way is one line in a terminal: it downloads the latest release from GitHub, checks it against its SHA-256, then installs it.
 
-> **No version has been released yet.** Until the first release, the commands below say so and change nothing. In the meantime, the CI builds the installers on every change (see [the installers](#windows-installer) below), or you can [build from source](#from-source).
-
 ## In one line
 
 ### Windows
@@ -51,15 +49,15 @@ curl -fsSL https://raw.githubusercontent.com/spacetify-mod/spacetify/main/instal
 
 ## Windows installer
 
-The CI builds the installer on every change: open the latest run of the [CI workflow](https://github.com/spacetify-mod/spacetify/actions/workflows/ci.yml) and download the `spacetify-windows` artifact (it holds `SHA256SUMS.txt` too).
+Download `spacetify_<version>_x64-setup.exe` from the [latest release](https://github.com/spacetify-mod/spacetify/releases/latest) and open it. Its SHA-256 is in `SHA256SUMS-windows.txt` on the same page.
 
 It installs for your user only, without admin rights: the app, the `spacetify` command (added to your `Path`, so it works in any new terminal) and the background service. The app sits in the notification area; closing its window does not stop the automatic repair.
 
-The installer is not signed yet, so Windows SmartScreen may show *Windows protected your PC*. Click *More info*, then *Run anyway*. If Microsoft Defender flags spacetify, see [Antivirus software](/docs/safety/#antivirus-software).
+The installer is not code-signed yet: free signing for open-source projects (the [SignPath Foundation](https://signpath.org)) first needs a project with a few public releases, so it comes later. Until then, when the installer comes from a browser, Windows SmartScreen shows *Windows protected your PC*, as for any new program. Click *More info*, then *Run anyway*. To check the file first, compare the result of `Get-FileHash .\spacetify_*_x64-setup.exe` in PowerShell with its line in `SHA256SUMS-windows.txt`. On a new Windows 11 where *Smart App Control* is on, unsigned programs are blocked outright: the signature will solve that. If Microsoft Defender flags spacetify, see [Antivirus software](/docs/safety/#antivirus-software).
 
 ## macOS
 
-The CI builds a `.dmg` on every change: download the `spacetify-macos` artifact from the latest [CI run](https://github.com/spacetify-mod/spacetify/actions/workflows/ci.yml).
+Download the `.dmg` from the [latest release](https://github.com/spacetify-mod/spacetify/releases/latest) (its SHA-256 is in `SHA256SUMS-macos.txt`).
 
 1. Open the `.dmg` and drag *spacetify* into *Applications*. Start it from there: from anywhere else, the automatic repair may not find its service after a restart.
 2. spacetify is not signed by Apple, so the first time, macOS says it cannot verify it. Click *Done*, then open *System Settings > Privacy & Security*, scroll down and click *Open Anyway* next to spacetify. macOS remembers it.
@@ -68,7 +66,7 @@ The `spacetify` command is inside the app, in `/Applications/spacetify.app/Conte
 
 ## Linux
 
-The CI builds a `.deb` and an `.rpm` on every change: download the `spacetify-linux` artifact from the latest [CI run](https://github.com/spacetify-mod/spacetify/actions/workflows/ci.yml). Open the file with your software centre, or in a terminal:
+Download the `.deb` or the `.rpm` from the [latest release](https://github.com/spacetify-mod/spacetify/releases/latest) (their SHA-256 are in `SHA256SUMS-linux.txt`). Open the file with your software centre, or in a terminal:
 
 ```sh
 sudo apt install ./spacetify_*_amd64.deb   # Ubuntu, Debian, Mint…
@@ -76,6 +74,10 @@ sudo dnf install ./spacetify-*.x86_64.rpm  # Fedora
 ```
 
 It installs the app, the `spacetify` command and the background service in `/usr/bin`, the example mods in `/usr/lib/spacetify` and the menu entry. spacetify itself still runs as your user, without admin rights.
+
+## Updates
+
+When a new version is out, the app shows a banner and the background service a notification, with a button to the download page. They ask GitHub once a day (one small request, nothing about you is sent) and can be turned off in the app's *Settings*. Nothing is downloaded or installed on its own: run the new installer, or the one-line command again. It replaces the old version and keeps your mods, settings and backups.
 
 ## From source
 

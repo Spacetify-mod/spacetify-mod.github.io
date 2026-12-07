@@ -26,7 +26,7 @@ The same actions are in the app's *Auto repair* tab, and in the interactive menu
 - It never writes while Spotify or its updater runs, nor while the file is still changing. Spotify usually reopens by itself after an update, so a notification offers a *Restart Spotify* button: it closes Spotify, puts the mods back and opens it again in a few seconds. Without a click, nothing is cut: the mods come back the next time you close Spotify, even briefly.
 - It first backs up the new interface and checks it by hash, so `restore` always gives back the version you have, never an older one.
 - It runs `doctor` on the new version and turns off mods that no longer fit (`spacetify enable ID` turns one back on), and says so.
-- It only uses the file method. It never starts Spotify with `--live`'s debugging port and never needs admin rights. It downloads nothing but what you install from the gallery.
+- It only uses the file method. It never starts Spotify with `--live`'s debugging port and never needs admin rights. It downloads nothing but what you install from the gallery, and once a day asks GitHub whether a new version of spacetify is out (see [Updates](/docs/install/#updates)).
 - It keeps Spotify in step with your mods. When a theme, an extension or a setting changed (in the app, the command line or the gallery), or spacetify itself was updated, it applies them again the next time Spotify is closed, or right away with the gallery's *Restart Spotify*. It does nothing when Spotify already carries what it should.
 - After `spacetify restore`, it leaves Spotify alone until the next `apply`.
 
@@ -47,7 +47,7 @@ Only one service runs at a time. It talks to the command line and the desktop ap
 | System | Entry |
 | --- | --- |
 | Windows | value `spacetify` in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` |
-| macOS | `~/Library/LaunchAgents/io.github.adrix-fr.spacetify.plist` |
+| macOS | `~/Library/LaunchAgents/io.github.spacetify-mod.spacetify.plist` |
 | Linux | `~/.config/autostart/spacetify-service.desktop` |
 
 On Windows it shows as *spacetify* in *Task Manager > Startup apps*, where it can also be turned off. `spacetify service disable` removes the entry.
